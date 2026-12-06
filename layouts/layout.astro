@@ -1,0 +1,59 @@
+---
+const { title = 'Coding time - Martin Konicek', description = 'Martin Konicek' } = Astro.props
+const pageTitle = title === 'Coding time - Martin Konicek' ? title : `${title} | Coding time - Martin Konicek`
+const canonical = new URL(Astro.url.pathname, Astro.site)
+import '../global.css'
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={Astro.url.pathname === '/' ? 'website' : 'article'} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'
+      } catch {}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z37TYKLNGK"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || []
+      function gtag(){window.dataLayer.push(arguments)}
+      gtag('js', new Date())
+      gtag('config', 'G-Z37TYKLNGK')
+    </script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header class="site-header">
+        <a class="site-title" href="/">Coding time</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light mode">Light mode</button>
+      </header>
+      <main><slot /></main>
+      <footer>© Martin Konicek {new Date().getFullYear()}</footer>
+    </div>
+    <script>
+      const toggle = document.querySelector('.theme-toggle')
+      const updateLabel = () => {
+        const dark = document.documentElement.dataset.theme === 'dark'
+        toggle.textContent = dark ? 'Light mode' : 'Dark mode'
+        toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`)
+      }
+      updateLabel()
+      toggle.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = theme
+        try { localStorage.setItem('theme', theme) } catch {}
+        updateLabel()
+      })
+    </script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --bg: #15181e;
+  --surface: #20252d;
+  --text: #d5dbe5;
+  --muted: #a6b0bf;
+  --heading: #f1f4f8;
+  --link: #8dc6ff;
+  --border: #3a424e;
+  --accent: #d39be8;
+  font: 16px/1.65 Georgia, Cambria, "Times New Roman", serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f5f7fa;
+  --text: #2e353f;
+  --muted: #4f5969;
+  --heading: #1a202c;
+  --link: #005b99;
+  --border: #d1dce5;
+  --accent: #663399;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); transition: background-color .15s, color .15s; }
+a { color: var(--link); }
+a:hover, a:focus-visible { text-decoration: none; }
+.wrapper { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+.site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3rem; }
+.site-title { color: var(--heading); font: 700 1.2rem/1.2 system-ui, sans-serif; text-decoration: none; }
+.theme-toggle { padding: .45rem .7rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+h1, h2, h3, h4, h5, h6 { color: var(--heading); font-family: system-ui, -apple-system, sans-serif; line-height: 1.15; letter-spacing: -.025em; }
+h1 { margin: 0 0 2rem; font-size: clamp(2rem, 7vw, 2.5rem); }
+h2 { font-size: 1.44rem; }
+p { margin: 0 0 1.5rem; }
+hr { height: 1px; margin: 2rem 0; border: 0; background: var(--border); }
+.intro, .bio { display: flex; align-items: center; gap: 1rem; }
+.intro { margin-bottom: 4rem; }
+.intro p, .bio p { margin: 0 0 .25rem; }
+.avatar { flex: 0 0 auto; border-radius: 50%; }
+.post-list { margin: 0; padding: 0; list-style: none; }
+.post-list-item { margin: 0 0 2rem; }
+.post-list-item h2 { margin: 0 0 .5rem; font-size: 1.44rem; }
+.post-list-item h2 a { color: var(--link); text-decoration: none; }
+.post-list-item p { margin: 0; }
+.blog-post header h1 { margin-bottom: 2rem; }
+.blog-post :is(h2, h3, h4) { margin: 2.5rem 0 1rem; }
+.blog-post img { max-width: 100%; height: auto; }
+.blog-post pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--surface); font-size: .9em; }
+.blog-post :not(pre) > code { padding: .1em .3em; border-radius: .25rem; background: var(--surface); font-size: .9em; }
+.blog-post blockquote { margin: 0 0 1.5rem; padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); font-size: 1.2rem; font-style: italic; }
+.blog-post table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; }
+.blog-post th, .blog-post td { padding: .45rem .65rem; border-bottom: 1px solid var(--border); text-align: left; }
+.bio { margin: 2rem 0 1rem; }
+.bio-avatar { width: 50px; height: 50px; }
+.post-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+footer { display: flex; justify-content: space-between; padding: 2rem 0 0; color: var(--muted); }
+.astro-code, .astro-code span { color: var(--shiki-light) !important; background-color: var(--shiki-light-bg) !important; }
+:root[data-theme="dark"] .astro-code, :root[data-theme="dark"] .astro-code span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+
+@media (max-width: 42rem) {
+  blockquote { margin-left: 0; }
+  .blog-post ul, .blog-post ol { padding-left: 1.25rem; }
+}
