@@ -42,9 +42,7 @@ export default function Hi() {
       <div>
         <p>Hi! I am Martin.</p>
         <p>
-          I'm a Software Engineer at <a href="https://www.figma.com/">Figma</a>{" "}
-          in London. Previously I worked on{" "}
-          <a href="https://reactnative.dev/">React Native</a> at Facebook.
+          I'm a Software Engineer based in London.
         </p>
       </div>
     </div>
