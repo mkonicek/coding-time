@@ -1,5 +1,43 @@
+@font-face {
+  font-family: Merriweather;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/merriweather-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: Merriweather;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/merriweather-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: Merriweather;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/merriweather-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/montserrat-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: Montserrat;
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/montserrat-900.woff2') format('woff2');
+}
+
 :root {
   color-scheme: dark;
+  --font-body: Merriweather, Georgia, Cambria, 'Times New Roman', serif;
+  --font-heading: Montserrat, system-ui, -apple-system, sans-serif;
   --bg: #15181e;
   --surface: #20252d;
   --text: #d5dbe5;
@@ -8,7 +46,7 @@
   --link: #8dc6ff;
   --border: #3a424e;
   --accent: #d39be8;
-  font: 16px/1.65 Georgia, Cambria, "Times New Roman", serif;
+  font: 16px/1.65 var(--font-body);
 }
 
 :root[data-theme="light"] {
@@ -29,10 +67,10 @@ a { color: var(--link); }
 a:hover, a:focus-visible { text-decoration: none; }
 .wrapper { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
 .site-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 3rem; }
-.site-title { color: var(--heading); font: 700 1.2rem/1.2 system-ui, sans-serif; text-decoration: none; }
+.site-title { color: var(--heading); font: 700 1.2rem/1.2 var(--font-heading); text-decoration: none; }
 .theme-toggle { padding: .45rem .7rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--surface); color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
-h1, h2, h3, h4, h5, h6 { color: var(--heading); font-family: system-ui, -apple-system, sans-serif; line-height: 1.15; letter-spacing: -.025em; }
-h1 { margin: 0 0 2rem; font-size: clamp(2rem, 7vw, 2.5rem); }
+h1, h2, h3, h4, h5, h6 { color: var(--heading); font-family: var(--font-heading); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+h1 { margin: 0 0 2rem; font-size: clamp(2rem, 7vw, 2.5rem); font-weight: 900; }
 h2 { font-size: 1.44rem; }
 p { margin: 0 0 1.5rem; }
 hr { height: 1px; margin: 2rem 0; border: 0; background: var(--border); }
